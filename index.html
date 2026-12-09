@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>韓国服サイズ翻訳</title>
+<meta name="description" content="いつもの服の実寸を入れると、韓国ブランドで近いサイズの目安が分かります。登録なし。">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M11 5 3 10l3 6 3-1v13h14V15l3 1 3-6-8-5c-2 4-8 4-10 0z' fill='%23ffd43b' stroke='%23203a8f' stroke-width='2'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Maru+Gothic:wght@500;700;900&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>いつもの服で、<br>韓国服のサイズを選ぶ</h1>
+  <p>手持ちの服を測って入れると、ブランドごとに近いサイズの目安が出ます。登録はいりません。</p>
+</header>
+<main>
+  <form id="form" novalidate>
+    <div class="tabs" role="group" aria-label="服の種類">
+      <button type="button" data-cat="tops" aria-pressed="true">トップス</button>
+      <button type="button" data-cat="bottoms" aria-pressed="false">ボトムス</button>
+    </div>
+
+    <section data-panel="tops">
+      <h2>いつものトップスを測る</h2>
+      <p>ちょうどよく着ている1枚を、平らに置いて測ります。</p>
+      <svg id="guide" viewBox="-62 -6 124 92" role="img" aria-label="肩幅・身幅・着丈・袖丈を測る位置の図"></svg>
+      <fieldset class="seg"><legend>測る服の袖</legend>
+        <label><input type="radio" name="sleeveType" value="short" checked><span>半袖</span></label>
+        <label><input type="radio" name="sleeveType" value="long"><span>長袖</span></label>
+      </fieldset>
+      <div class="fields">
+        <label>身幅（必須）<small>両わきの下を結ぶ直線</small><span class="in"><input name="chest" inputmode="decimal" autocomplete="off" data-min="25" data-max="100"><i>cm</i></span></label>
+        <label>肩幅<small>左右の肩の縫い目の間</small><span class="in"><input name="shoulder" inputmode="decimal" autocomplete="off" data-min="20" data-max="90"><i>cm</i></span></label>
+        <label>着丈<small>えりの付け根から裾まで</small><span class="in"><input name="length" inputmode="decimal" autocomplete="off" data-min="25" data-max="130"><i>cm</i></span></label>
+        <label>袖丈<small>肩の縫い目から袖口まで</small><span class="in"><input name="sleeve" inputmode="decimal" autocomplete="off" data-min="5" data-max="90"><i>cm</i></span></label>
+      </div>
+    </section>
+
+    <section data-panel="bottoms" hidden>
+      <h2>いつものパンツを測る</h2>
+      <p>ボタンを留めて、平らに置いて測ります。</p>
+      <svg id="guideB" viewBox="-45 -8 90 116" role="img" aria-label="ウエスト幅・股下・総丈を測る位置の図"></svg>
+      <div class="fields">
+        <label>ウエスト幅（必須）<small>上端の左右の直線。一周の半分</small><span class="in"><input name="waist" inputmode="decimal" autocomplete="off" data-min="20" data-max="75"><i>cm</i></span></label>
+        <label>股下<small>股の縫い目から裾まで</small><span class="in"><input name="inseam" inputmode="decimal" autocomplete="off" data-min="3" data-max="110"><i>cm</i></span></label>
+        <label>総丈<small>ウエスト上端から裾まで。韓国の表に多い寸法</small><span class="in"><input name="outseam" inputmode="decimal" autocomplete="off" data-min="20" data-max="140"><i>cm</i></span></label>
+      </div>
+    </section>
+
+    <details>
+      <summary>身長・体重もメモしておく（任意）</summary>
+      <p>サイズの判定には使いません。この端末に残すメモです。</p>
+      <div class="fields">
+        <label>身長<span class="in"><input name="height" inputmode="decimal" autocomplete="off" data-min="80" data-max="230"><i>cm</i></span></label>
+        <label>体重<span class="in"><input name="weight" inputmode="decimal" autocomplete="off" data-min="15" data-max="250"><i>kg</i></span></label>
+      </div>
+    </details>
+    <p id="error" role="alert"></p>
+  </form>
+
+  <section>
+    <h2>ブランドを選ぶ</h2>
+    <div id="brands"></div>
+    <button id="go" type="submit" form="form">近いサイズを見る</button>
+  </section>
+
+  <section id="result" tabindex="-1" aria-live="polite" hidden></section>
+</main>
+<footer>
+  <p>表示は目安です。生地の伸び、測り方、商品ごとの形で着心地は変わります。購入前に、買う商品のサイズ表を確認してください。</p>
+  <p>入力した数値は、この端末のブラウザにだけ保存します。<button type="button" id="clear">入力を消す</button></p>
+  <p id="gaNote" hidden>利用状況を知るためGoogle アナリティクス（Cookieを使用）を使っています。入力した寸法・身長・体重は送りません。</p>
+  <p>各ブランドの公式サイトではありません。ブランド名は各社の商標です。</p>
+  <p>運営者：SOVIDA</p>
+</footer>
+<script src="config.js"></script>
+<script src="data/sizes.js"></script>
+<script src="fit.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
